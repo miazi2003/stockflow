@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="StockFlow inventory management dashboard UI foundation" />
+  <title>StockFlow | Dashboard</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-overlay" data-sidebar-overlay></div>
+
+    <aside class="sidebar" data-sidebar aria-label="Primary navigation">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-name">Stock<span>Flow</span></span>
+        <button class="icon-button sidebar-close" type="button" data-sidebar-close aria-label="Close navigation">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <p class="nav-label">Workspace</p>
+        <a class="nav-item active" href="#dashboard" data-page="dashboard">
+          <span class="nav-icon" aria-hidden="true">▦</span><span>Dashboard</span>
+        </a>
+        <a class="nav-item" href="#products" data-page="products">
+          <span class="nav-icon" aria-hidden="true">□</span><span>Products</span>
+        </a>
+        <a class="nav-item" href="#inventory" data-page="inventory">
+          <span class="nav-icon" aria-hidden="true">◫</span><span>Inventory</span>
+        </a>
+        <a class="nav-item" href="#orders" data-page="orders">
+          <span class="nav-icon" aria-hidden="true">≡</span><span>Orders</span>
+        </a>
+        <a class="nav-item" href="#activity" data-page="activity">
+          <span class="nav-icon" aria-hidden="true">◷</span><span>Activity Log</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-dot"></div>
+        <div><strong>System status</strong><span>All systems operational</span></div>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button menu-toggle" type="button" data-sidebar-toggle aria-label="Open navigation">☰</button>
+          <div>
+            <p class="eyebrow">Workspace</p>
+            <h1 data-page-title>Dashboard</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input type="search" placeholder="Search anything..." aria-label="Search" />
+            <kbd>⌘ K</kbd>
+          </label>
+          <button class="icon-button notification-button" type="button" aria-label="Notifications"><span aria-hidden="true">♧</span><i></i></button>
+          <div class="profile"><span class="avatar">AD</span><span class="profile-copy"><strong>Alex Davis</strong><small>Administrator</small></span><span class="profile-chevron">⌄</span></div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="page-section active" id="dashboard" data-section="dashboard">
+          <div class="page-heading"><div><p class="eyebrow">Overview</p><h2>Good morning, Alex <span aria-hidden="true">✦</span></h2><p class="muted">Here’s what’s happening with your inventory today.</p></div><button class="button button-secondary" type="button">↗ Export report</button></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-icon blue">▦</div><p>Total Products</p><strong>—</strong><small>Placeholder data</small></article>
+            <article class="stat-card"><div class="stat-icon purple">≡</div><p>Total Orders</p><strong>—</strong><small>Placeholder data</small></article>
+            <article class="stat-card"><div class="stat-icon green">$</div><p>Total Revenue</p><strong>—</strong><small>Placeholder data</small></article>
+            <article class="stat-card"><div class="stat-icon orange">!</div><p>Low Stock Products</p><strong>—</strong><small>Placeholder data</small></article>
+          </div>
+          <div class="dashboard-grid"><article class="panel"><div class="panel-heading"><div><h3>Recent Orders</h3><p class="muted">Your latest order activity</p></div><a href="#orders" data-page="orders">View all <span aria-hidden="true">→</span></a></div><div class="empty-state"><span class="empty-icon">≡</span><strong>No order data yet</strong><p>Recent orders will appear here when available.</p></div></article><article class="panel"><div class="panel-heading"><div><h3>Top Selling Products</h3><p class="muted">Best performing products</p></div><a href="#products" data-page="products">View all <span aria-hidden="true">→</span></a></div><div class="empty-state"><span class="empty-icon">□</span><strong>No product data yet</strong><p>Top selling products will appear here when available.</p></div></article></div>
+        </section>
+
+        <section class="page-section" id="products" data-section="products"><div class="placeholder-page"><span class="large-placeholder-icon">□</span><p class="eyebrow">Workspace</p><h2>Products</h2><p class="muted">Product management tools will be available in a future phase.</p></div></section>
+        <section class="page-section" id="inventory" data-section="inventory"><div class="placeholder-page"><span class="large-placeholder-icon">◫</span><p class="eyebrow">Workspace</p><h2>Inventory</h2><p class="muted">Inventory management tools will be available in a future phase.</p></div></section>
+        <section class="page-section" id="orders" data-section="orders"><div class="placeholder-page"><span class="large-placeholder-icon">≡</span><p class="eyebrow">Workspace</p><h2>Orders</h2><p class="muted">Order management tools will be available in a future phase.</p></div></section>
+        <section class="page-section" id="activity" data-section="activity"><div class="placeholder-page"><span class="large-placeholder-icon">◷</span><p class="eyebrow">Workspace</p><h2>Activity Log</h2><p class="muted">Activity history will be available in a future phase.</p></div></section>
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
