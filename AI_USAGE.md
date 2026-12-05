@@ -52,6 +52,12 @@ AI assistance was used to inspect the complete Phase 01–06 application, verify
 
 Static checks performed: project structure inspection, script-order verification, public API/reference inspection, calculation-rule checks, safe-rendering checks, activity/movement integration checks, and Git working-tree inspection. Node.js/browser interaction testing was unavailable in this environment and is not claimed as completed.
 
+## Activity Log prompt
+
+AI assistance was used to implement the missing Activity Log display using the existing `activities` array. The page now provides newest-first sorting, description/type search, category filtering, readable type badges, related entity details, safe handling for unknown types and invalid timestamps, empty states, and refresh-on-navigation through `window.StockFlowActivity.refresh()`.
+
+Static verification covered the activity data source, supported type labels, safe fallback rendering, non-mutating sorting, filter controls, script order, and navigation refresh integration. Browser interaction testing was not available in this environment and is not claimed as completed.
+
 ## Phase 06 prompt
 
 AI assistance was used to replace dashboard placeholders with `assets/js/dashboard.js`, including dynamic summary calculations, recent orders, top-selling completed-order snapshots, low-stock details, safe rendering, and a public refresh API. Product, inventory, order, and navigation modules received only the refresh calls needed to keep dashboard data current.

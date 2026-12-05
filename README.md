@@ -70,6 +70,10 @@ The Inventory page calculates total, in-stock, low-stock, and out-of-stock count
 
 The Orders page supports creating orders from current products, customer validation, multiple product lines, duplicate-line consolidation, stock validation, automatic stock deduction, order search/filtering, detail snapshots, status updates, cancellation with stock restoration, movement history, and order activity records. Product snapshots in saved orders remain independent of later product edits. Products referenced by pending or processing orders cannot be deleted.
 
+## Activity Log
+
+The Activity Log displays the existing `activities` records newest first. It supports searching descriptions/types and filtering Products, Inventory, or Orders. Unknown activity types receive a readable fallback label, invalid timestamps display safely, and the page reloads the latest saved activity data when opened.
+
 ## Dynamic Dashboard Analytics
 
 The Dashboard now calculates Total Products, Total Orders, completed-order revenue, and low-stock products from the saved application data. Recent Orders shows the five newest orders across all statuses. Top-selling Products aggregates quantities from completed-order item snapshots only, so historical products remain visible even if removed from the catalog. Low-stock details use `stock > 0 && stock <= lowStockThreshold`. Dashboard refreshes run after successful product, inventory, and order changes and when returning to the Dashboard.

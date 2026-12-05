@@ -12,6 +12,7 @@ function setActivePage(pageName) {
   pageTitle.textContent = pageName === 'activity' ? 'Activity Log' : pageName[0].toUpperCase() + pageName.slice(1);
   document.title = `StockFlow | ${pageTitle.textContent}`;
   if (pageName === 'dashboard' && window.StockFlowDashboard) window.StockFlowDashboard.refresh();
+  if (pageName === 'activity' && window.StockFlowActivity) window.StockFlowActivity.refresh();
   closeSidebar();
 }
 
