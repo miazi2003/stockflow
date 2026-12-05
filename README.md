@@ -177,7 +177,7 @@ Data remains available after refreshing the browser in the same browser profile 
 Add screenshots of the application here.
 
 ### Dashboard
-![StockFlow Dashboard]([screenshots/dashboard.png](https://drive.google.com/file/d/1bo_j6SSJdkIwAlr3SFkOcs4PpzAJukX0/view?usp=drive_link))
+![StockFlow Dashboard](https://drive.google.com/file/d/1bo_j6SSJdkIwAlr3SFkOcs4PpzAJukX0/view?usp=drive_link)
 
 ### Product Management
 ![Product Management](screenshots/products.png)
