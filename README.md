@@ -14,4 +14,20 @@ Then visit `http://localhost:8000`.
 
 ## Phase 01 scope
 
-This phase includes the responsive admin shell, five navigable placeholder sections, dashboard placeholder cards, and mobile sidebar behavior. Business data, authentication, persistence, and management workflows are intentionally not implemented.
+Phase 01 includes the responsive admin shell, five navigable placeholder sections, dashboard placeholder cards, and mobile sidebar behavior. Dashboard business statistics and management workflows remain intentionally unimplemented.
+
+## LocalStorage architecture
+
+Phase 02 adds a browser-only storage layer in `assets/js/storage.js`. Data is stored under the `stockflow_db` key as JSON with this top-level structure:
+
+```text
+{
+  version: 1,
+  products: [],
+  orders: [],
+  stockMovements: [],
+  activities: []
+}
+```
+
+On the first application load, six demo products are added: categories, prices, stock quantities, and thresholds are numeric/structured data rather than formatted display strings. Orders, stock movements, and activities start empty. Later loads return the saved data without recreating or overwriting products. Invalid JSON or missing required arrays are reported in the console and the existing LocalStorage value is left unchanged.

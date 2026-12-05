@@ -1,3 +1,5 @@
+// Initialize the data layer without connecting it to dashboard business logic yet.
+const applicationData = window.StockFlowStorage.loadData();
 const navItems = document.querySelectorAll('[data-page]');
 const pageSections = document.querySelectorAll('[data-section]');
 const pageTitle = document.querySelector('[data-page-title]');
