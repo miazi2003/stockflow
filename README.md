@@ -74,6 +74,18 @@ The Orders page supports creating orders from current products, customer validat
 
 The Activity Log displays the existing `activities` records newest first. It supports searching descriptions/types and filtering Products, Inventory, or Orders. Unknown activity types receive a readable fallback label, invalid timestamps display safely, and the page reloads the latest saved activity data when opened.
 
+## Table Pagination
+
+Products, Inventory products, Stock Movement History, Orders, and Activity Log use client-side pagination with 10, 20, or 50 rows per page. Search, filters, and sorting run across the full matching dataset before pagination. Each table has independent page state, and changing a search/filter/sort/page size resets that table to page one.
+
+## Dedicated Stock Movement History
+
+Stock Movement History is available as a dedicated `#inventory-history` view from the Inventory page. It includes dynamic movement summary cards, search by product/SKU/reason/order, movement-type filters, related order resolution, newest-first sorting, and independent pagination. The Inventory sidebar item remains active while viewing the history route, and the Back to Inventory control returns to the current inventory view.
+
+## Search and Filter UX
+
+Listing pages now place compact Search and Filter controls beside their headings. Search expands inline with focus and Escape/close support. Filters open in aligned popovers with active indicators and a Clear filters action. Existing search, filtering, sorting, and pagination logic remains unchanged.
+
 ## Dynamic Dashboard Analytics
 
 The Dashboard now calculates Total Products, Total Orders, completed-order revenue, and low-stock products from the saved application data. Recent Orders shows the five newest orders across all statuses. Top-selling Products aggregates quantities from completed-order item snapshots only, so historical products remain visible even if removed from the catalog. Low-stock details use `stock > 0 && stock <= lowStockThreshold`. Dashboard refreshes run after successful product, inventory, and order changes and when returning to the Dashboard.

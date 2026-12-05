@@ -58,6 +58,54 @@ AI assistance was used to implement the missing Activity Log display using the e
 
 Static verification covered the activity data source, supported type labels, safe fallback rendering, non-mutating sorting, filter controls, script order, and navigation refresh integration. Browser interaction testing was not available in this environment and is not claimed as completed.
 
+## Pagination prompt
+
+AI assistance was used to add a small vanilla JavaScript pagination utility and integrate independent pagination into Products, Inventory products, Stock Movement History, Orders, and Activity Log. Existing filtering, searching, sorting, empty states, LocalStorage data, and dashboard fixed-size lists were preserved.
+
+Static verification covered page-size options, filter-before-pagination flow, page reset handlers, page clamping after data changes, independent pagination containers, and responsive pagination styling. Browser interaction testing was not available in this environment and is not claimed as completed.
+
+## Dedicated Stock Movement History prompt
+
+AI assistance was used to move Stock Movement History out of the Inventory page into a dedicated `#inventory-history` view using `assets/js/movement-history.js`. Inventory now links to the full-page history route, the Inventory sidebar item remains active, and the history page owns movement summaries, search/filtering, SKU/order resolution, sorting, and independent pagination.
+
+Static verification covered route markup, navigation behavior, script order, movement summary calculations, search/filter integration, pagination state separation, safe fallback rendering, and refresh hooks. Browser interaction testing was not available in this environment and is not claimed as completed.
+
+## Fixed sidebar and sticky header prompt
+
+AI assistance was used to fix the dashboard layout scrolling behavior with CSS only. The desktop sidebar is now fixed to the left at full viewport height with its own overflow handling, the main shell is offset to prevent content overlap, and the header remains sticky at the top. Mobile off-canvas sidebar and header behavior were preserved.
+
+Static verification covered desktop/tablet/mobile media-query overrides, sidebar positioning, main-shell offset, header stacking order, and the absence of JavaScript or LocalStorage changes. Browser scrolling and responsive interaction testing were not available in this environment and are not claimed as completed.
+
+## Sidebar and header alignment correction
+
+AI assistance was used to remove the desktop sidebar/header gap by introducing `--sidebar-width: 196px` and applying the same variable to the fixed sidebar width, main-shell margin, and available main-shell width. Existing content padding, sticky header behavior, and mobile drawer dimensions were preserved.
+
+Static verification confirmed the shared width variable, matching desktop sidebar/main-shell offsets, sticky header rules, and mobile drawer overrides. Browser visual testing was not available in this environment and is not claimed as completed.
+
+## Global width utilization improvement
+
+AI assistance was used to audit the shared layout and remove the effective `max-width: 1500px` constraint from `.content`, which caused excessive right-side whitespace on large screens. The main content now expands to the available width after the fixed sidebar, while existing horizontal padding remains. Shared dashboard rules keep summary cards balanced and make the low-stock panel full-width; tablet and mobile grid behavior were preserved with responsive overrides.
+
+Static verification covered the shared content width, sidebar offset compatibility, dashboard grid behavior, responsive breakpoints, and horizontal overflow protection. Browser visual testing at the requested viewport widths was not available in this environment and is not claimed as completed.
+
+## Global search and filter UX prompt
+
+AI assistance was used to move existing listing search/filter controls beside page headings through a shared `search-filter.js` module. The implementation preserves existing input/select event handlers and pagination resets while adding expandable search, filter popovers, active indicators, Clear filters, Escape handling, outside-click closing, accessible labels, and responsive wrapping.
+
+Static verification covered all five listing pages, existing selector preservation, script order, filter/search control relocation, and responsive styling. Browser interaction testing was not available in this environment and is not claimed as completed.
+
+## Search/filter/action ordering correction
+
+AI assistance was used to correct the shared heading insertion point so the final order is Search icon, Filter icon, then existing primary action buttons. The listing tools now use `margin-left: auto`, while the action group remains at the far right. Mobile wrapping behavior and existing search/filter handlers were preserved.
+
+Static verification covered the shared insertion order, action alignment rule, responsive overrides, and preservation of existing controls. Browser visual testing was not available in this environment and is not claimed as completed.
+
+## Expanded search icon correction
+
+AI assistance was used to hide only the duplicated leading search icon inside the expanded search input via the shared `.inline-search .product-search > span` CSS rule. The collapsed Search button, input behavior, clear control, Escape handling, filters, pagination, business logic, and LocalStorage were unchanged.
+
+Static verification confirmed the scoped CSS correction applies to all shared listing search components. Browser visual testing was not available in this environment and is not claimed as completed.
+
 ## Phase 06 prompt
 
 AI assistance was used to replace dashboard placeholders with `assets/js/dashboard.js`, including dynamic summary calculations, recent orders, top-selling completed-order snapshots, low-stock details, safe rendering, and a public refresh API. Product, inventory, order, and navigation modules received only the refresh calls needed to keep dashboard data current.

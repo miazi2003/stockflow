@@ -17,6 +17,7 @@
   };
   let data = window.StockFlowStorage.loadData();
   let editingProductId = null;
+  const paginationState = window.StockFlowPagination.createState();
 
   function escapeHtml(value) {
     return String(value).replace(/[&<>'"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[character]));
@@ -53,7 +54,9 @@
   }
 
   function renderProducts() {
-    const products = getVisibleProducts();
+    const visibleProducts = getVisibleProducts();
+    const page = window.StockFlowPagination.slice(visibleProducts, paginationState);
+    const products = page.records;
     elements.count.textContent = data.products.length;
     elements.list.innerHTML = products.map((product) => {
       const status = getStatus(product);
@@ -66,6 +69,7 @@
     elements.emptyTitle.textContent = noProducts ? 'No products yet' : 'No products found';
     elements.emptyMessage.textContent = noProducts ? 'Add your first product to start building your catalog.' : 'Try changing your search or filter criteria.';
     elements.empty.querySelector('[data-empty-action]').hidden = !noProducts;
+    window.StockFlowPagination.render(document.querySelector('[data-product-pagination]'), paginationState, page, renderProducts, 'products');
   }
 
   function showFeedback(message, type) {
@@ -162,7 +166,7 @@
   elements.form.querySelectorAll('input').forEach((input) => {
     if (input.name !== 'sku') input.addEventListener('input', () => clearCorrectedFieldError(input));
   });
-  elements.search.addEventListener('input', renderProducts); elements.category.addEventListener('change', renderProducts); elements.sort.addEventListener('change', renderProducts);
+  elements.search.addEventListener('input', () => { window.StockFlowPagination.reset(paginationState); renderProducts(); }); elements.category.addEventListener('change', () => { window.StockFlowPagination.reset(paginationState); renderProducts(); }); elements.sort.addEventListener('change', () => { window.StockFlowPagination.reset(paginationState); renderProducts(); });
   document.querySelector('[data-add-product]').addEventListener('click', () => openForm()); document.querySelector('[data-empty-action]').addEventListener('click', () => openForm());
   document.querySelector('[data-modal-close]').addEventListener('click', closeForm); document.querySelector('[data-modal-cancel]').addEventListener('click', closeForm);
   elements.modal.addEventListener('click', (event) => { if (event.target === elements.modal) closeForm(); });

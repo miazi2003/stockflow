@@ -8,11 +8,13 @@ const sidebarOverlay = document.querySelector('[data-sidebar-overlay]');
 
 function setActivePage(pageName) {
   pageSections.forEach((section) => section.classList.toggle('active', section.dataset.section === pageName));
-  navItems.forEach((item) => item.classList.toggle('active', item.dataset.page === pageName));
-  pageTitle.textContent = pageName === 'activity' ? 'Activity Log' : pageName[0].toUpperCase() + pageName.slice(1);
+  const navigationPage = pageName === 'inventory-history' ? 'inventory' : pageName;
+  navItems.forEach((item) => item.classList.toggle('active', item.dataset.page === navigationPage));
+  pageTitle.textContent = pageName === 'activity' ? 'Activity Log' : pageName === 'inventory-history' ? 'Stock Movement History' : pageName[0].toUpperCase() + pageName.slice(1);
   document.title = `StockFlow | ${pageTitle.textContent}`;
   if (pageName === 'dashboard' && window.StockFlowDashboard) window.StockFlowDashboard.refresh();
   if (pageName === 'activity' && window.StockFlowActivity) window.StockFlowActivity.refresh();
+  if (pageName === 'inventory-history' && window.StockFlowMovementHistory) window.StockFlowMovementHistory.refresh();
   closeSidebar();
 }
 
