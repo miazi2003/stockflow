@@ -11,6 +11,7 @@ function setActivePage(pageName) {
   navItems.forEach((item) => item.classList.toggle('active', item.dataset.page === pageName));
   pageTitle.textContent = pageName === 'activity' ? 'Activity Log' : pageName[0].toUpperCase() + pageName.slice(1);
   document.title = `StockFlow | ${pageTitle.textContent}`;
+  if (pageName === 'dashboard' && window.StockFlowDashboard) window.StockFlowDashboard.refresh();
   closeSidebar();
 }
 

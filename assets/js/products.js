@@ -136,7 +136,7 @@
     const nextProducts = existing ? data.products.map((item) => item.id === editingProductId ? product : item) : [...data.products, product];
     const nextData = { ...data, products: nextProducts, activities: [...data.activities, addActivity(existing ? 'product_updated' : 'product_created', product, timestamp)] };
     if (!window.StockFlowStorage.saveData(nextData)) { showFeedback('Product could not be saved.', 'error'); return; }
-    data = nextData; closeForm(); renderCategories(); renderProducts(); showFeedback(existing ? 'Product updated successfully.' : 'Product added successfully.', 'success');
+    data = nextData; closeForm(); renderCategories(); renderProducts(); showFeedback(existing ? 'Product updated successfully.' : 'Product added successfully.', 'success'); if (window.StockFlowDashboard) window.StockFlowDashboard.refresh();
   }
 
   function deleteProduct(productId) {
@@ -148,7 +148,7 @@
     const timestamp = new Date().toISOString();
     const nextData = { ...data, products: data.products.filter((item) => item.id !== productId), activities: [...data.activities, addActivity('product_deleted', product, timestamp)] };
     if (!window.StockFlowStorage.saveData(nextData)) { showFeedback('Product could not be deleted.', 'error'); return; }
-    data = nextData; renderCategories(); renderProducts(); showFeedback('Product deleted successfully.', 'success');
+    data = nextData; renderCategories(); renderProducts(); showFeedback('Product deleted successfully.', 'success'); if (window.StockFlowDashboard) window.StockFlowDashboard.refresh();
   }
 
   elements.form.addEventListener('submit', handleSubmit);

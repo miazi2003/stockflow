@@ -39,3 +39,9 @@ Static source checks were performed for script order, order data fields, status/
 AI assistance was used to separate saved order item details into product name, SKU, quantity/unit price, and line total, while continuing to read only historical item snapshots. Order creation now reloads the latest saved products when opened and re-reads them before submission. If a selected product price changed while the modal was open, the form refreshes its displayed totals and requires review before submission.
 
 Static verification covered the snapshot-only details rendering, latest-data reload on modal open, pre-submit price revalidation, total recalculation, and preservation of existing stock validation/deduction paths. Browser interaction testing was not available in this environment and is not claimed as completed.
+
+## Phase 06 prompt
+
+AI assistance was used to replace dashboard placeholders with `assets/js/dashboard.js`, including dynamic summary calculations, recent orders, top-selling completed-order snapshots, low-stock details, safe rendering, and a public refresh API. Product, inventory, order, and navigation modules received only the refresh calls needed to keep dashboard data current.
+
+Static source checks were performed for calculation rules, completed-order revenue filtering, snapshot-based top-selling aggregation, low-stock exclusion of zero stock, refresh integration, and navigation preservation. Browser interaction testing was not available in this environment and is not claimed as completed.
