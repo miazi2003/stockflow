@@ -44,7 +44,7 @@
   .page-heading:has(.listing-tools)>.button,.page-heading:has(.listing-tools)>.import-button,.page-heading:has(.listing-tools)>.heading-actions .button{width:auto;font-size:11px;padding:9px 10px;white-space:nowrap}
 }
 
-@media(max-width:760px){.topbar-left{min-width:0;flex:1}.topbar h1{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:760px){.topbar-left{min-width:0;flex:1;overflow:hidden}.topbar h1{display:block;min-width:0;width:0;flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 
 
 
