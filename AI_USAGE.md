@@ -1,113 +1,136 @@
-# AI Usage
+# AI Usage Documentation
 
-AI assistance was used to help plan and implement the Phase 01 UI foundation, including the HTML structure, responsive CSS, basic navigation behavior, and documentation.
+## 1. Introduction
 
-All implementation uses the required technologies only: HTML5, CSS3, and vanilla JavaScript (ES6+). No frontend framework, backend service, database, or build dependency was added.
+I used AI tools during the development of StockFlow to improve my workflow, explore implementation approaches, identify potential issues, and make the development process more efficient.
 
-## Phase 02 prompt
+However, I did not treat AI generated code as automatically correct. My approach was to understand the requirements first, use AI when it could help, review the suggested implementation, and test the functionality before moving forward.
 
-AI assistance was used to implement the requested `stockflow_db` LocalStorage architecture, including initial demo product data, ID generation, save/load error handling, data validation, script integration, and documentation updates.
+I also made changes to AI generated solutions whenever they did not fully match the project requirements or the way I wanted the application to work.
 
-## Phase 03 prompt
+## 2. AI Tools Used
 
-AI assistance was used to implement the Product Management module with safe rendering, search, category filtering, sorting, add/edit/delete forms, validation, LocalStorage persistence, and product activity records. The existing navigation, storage API, and dashboard foundation were preserved.
+  **ChatGPT:** Used for understanding requirements, planning implementation, reviewing logic, debugging, and improving the overall development approach.
+  **Cursor / AI Coding Assistant:** Used to assist with writing, updating, and reviewing project code.
 
-Testing performed for this phase was static source verification in the available environment. Browser interaction testing should be completed in a browser with DevTools before assessment submission.
+## 3. Meaningful Prompts Used
 
-## Phase 04 prompt
+Below are examples of the main tasks and instructions I used with AI during development.
 
-AI assistance was used to implement the Inventory Management module: dynamic stock summary cards, search and status filtering, stock increase/decrease actions, threshold updates, movement history, activity records, LocalStorage integration, and the small Products refresh hook needed to reflect inventory changes.
+### Prompt 1: Project Structure and Initial Setup
 
-Static source checks were performed for script order, inventory controls, movement/activity types, status logic, and existing navigation hooks. Browser interaction testing was not available in this environment and is not claimed as completed.
+I asked AI to help organize the project using only HTML5, CSS3, and Vanilla JavaScript. I specifically instructed it not to use any frontend frameworks, external databases, or unnecessary dependencies.
 
-## Phase 03 combined bug fix prompt
+The goal was to create a simple, maintainable structure that followed the assessment requirements.
 
-AI assistance was used to fix live uppercase SKU conversion with cursor preservation and to replace generic stock and low-stock threshold validation with specific required, negative, and decimal messages.
+### Prompt 2: Product Management
 
-Code changes: normalized SKU values on input and before persistence, kept duplicate comparison case-insensitive while allowing the current product's own SKU during edits, and added field-level validation clearing when corrected.
+I asked AI to help implement product management features, including adding, editing, deleting, searching, filtering, sorting, and form validation.
 
-Testing performed: static source inspection verified the normalization, cursor-preserving input handler, case-insensitive duplicate check, exact validation messages, zero acceptance, and existing storage/navigation hooks. Browser interaction tests were not available in this environment and are not claimed as completed.
+I also emphasized unique SKU validation, proper error messages, and safe handling of user generated content.
 
-## Phase 05 prompt
+### Prompt 3: Inventory Management
 
-AI assistance was used to implement `assets/js/orders.js`, replacing the Orders placeholder with order creation, product snapshot lines, atomic stock deduction, order details, status rules, cancellation/restoration, order activities, search/filtering, and module refresh integration. Product deletion received the smallest required safety check for active orders. CSS and documentation were updated for the new UI.
+I used AI to help implement stock adjustments, low stock thresholds, out of stock detection, and stock movement history.
 
-Static source checks were performed for script order, order data fields, status/activity types, stock movement integration, cancellation guards, and active-order deletion protection. Browser interaction testing was not available in this environment and is not claimed as completed.
+An important requirement was ensuring that stock could never become negative, even when users attempted invalid adjustments.
 
-## Phase 05 bug-fix prompt
+### Prompt 4: Order Management
 
-AI assistance was used to separate saved order item details into product name, SKU, quantity/unit price, and line total, while continuing to read only historical item snapshots. Order creation now reloads the latest saved products when opened and re-reads them before submission. If a selected product price changed while the modal was open, the form refreshes its displayed totals and requires review before submission.
+I asked AI to help build the order workflow, including creating orders, checking product availability, deducting stock, updating order status, and handling cancellations.
 
-Static verification covered the snapshot-only details rendering, latest-data reload on modal open, pre-submit price revalidation, total recalculation, and preservation of existing stock validation/deduction paths. Browser interaction testing was not available in this environment and is not claimed as completed.
+I specifically focused on preventing insufficient stock orders and ensuring that cancelling an order restores the deducted stock correctly.
 
-## Order cancellation bug fix prompt
+### Prompt 5: Dashboard and Activity Tracking
 
-The actual cancellation bug was caused by the generic status dropdown including `cancelled`. Selecting it called `updateStatus()` and changed only the order status, bypassing `cancelOrder()`, so no stock restoration movement or restoration activity was created. The dropdown now excludes `cancelled`, and `updateStatus()` rejects that value defensively. Valid cancellation uses the dedicated flow, reloads the latest saved data, permits pending, processing, and completed orders, validates every item before mutation, adds quantities to current product stock, and saves products, order status, restoration movements, and the cancellation activity together.
+I used AI to help implement dynamic dashboard statistics, recent orders, top selling products, and activity tracking.
 
-Duplicate restoration is prevented by checking the current order status and existing `order_restoration` movements for the order ID. Static checks verified the completed-order path, current-stock restoration, quantity validation, missing-product atomic rejection, duplicate protection, and refresh integration. Browser interaction testing was not available in this environment and is not claimed as completed.
+I wanted the dashboard to reflect actual application data rather than display hardcoded numbers.
 
-## Phase 07 audit prompt
+### Additional Prompts
 
-AI assistance was used to inspect the complete Phase 01–06 application, verify module dependency order, review product/inventory/order/dashboard data rules, inspect LocalStorage safety, and identify only genuine quality issues. Documentation was corrected to reflect the implemented dashboard and completed modules; no speculative business-rule changes were made.
+I also used AI to assist with pagination, responsive layout improvements, CSV import/export, low stock alerts, dark mode, and project documentation.
 
-Static checks performed: project structure inspection, script-order verification, public API/reference inspection, calculation-rule checks, safe-rendering checks, activity/movement integration checks, and Git working-tree inspection. Node.js/browser interaction testing was unavailable in this environment and is not claimed as completed.
+## 4. Examples of AI Generated Code Used
 
-## Activity Log prompt
+AI assisted code was used in several parts of the application, including:
 
-AI assistance was used to implement the missing Activity Log display using the existing `activities` array. The page now provides newest-first sorting, description/type search, category filtering, readable type badges, related entity details, safe handling for unknown types and invalid timestamps, empty states, and refresh-on-navigation through `window.StockFlowActivity.refresh()`.
+  LocalStorage based data management.
+  Product CRUD operations and validation.
+  Inventory adjustment and stock movement logic.
+  Order creation, status management, and cancellation.
+  Dashboard calculations and reporting.
+  Activity logging and pagination.
+  CSV import and export functionality.
+  Dark mode and low stock alerts.
 
-Static verification covered the activity data source, supported type labels, safe fallback rendering, non-mutating sorting, filter controls, script order, and navigation refresh integration. Browser interaction testing was not available in this environment and is not claimed as completed.
+These implementations were reviewed and adjusted to fit the application's requirements.
 
-## Pagination prompt
+## 5. Modifications Made to AI Generated Code
 
-AI assistance was used to add a small vanilla JavaScript pagination utility and integrate independent pagination into Products, Inventory products, Stock Movement History, Orders, and Activity Log. Existing filtering, searching, sorting, empty states, LocalStorage data, and dashboard fixed-size lists were preserved.
+I made several changes after reviewing the generated solutions and testing the actual application.
 
-Static verification covered page-size options, filter-before-pagination flow, page reset handlers, page clamping after data changes, independent pagination containers, and responsive pagination styling. Browser interaction testing was not available in this environment and is not claimed as completed.
+**1. SKU Validation**
 
-## Dedicated Stock Movement History prompt
+I ensured that SKU values are converted to uppercase and duplicate SKUs are detected without considering letter case.
 
-AI assistance was used to move Stock Movement History out of the Inventory page into a dedicated `#inventory-history` view using `assets/js/movement-history.js`. Inventory now links to the full-page history route, the Inventory sidebar item remains active, and the history page owns movement summaries, search/filtering, SKU/order resolution, sorting, and independent pagination.
+**2. Stock Validation**
 
-Static verification covered route markup, navigation behavior, script order, movement summary calculations, search/filter integration, pagination state separation, safe fallback rendering, and refresh hooks. Browser interaction testing was not available in this environment and is not claimed as completed.
+I added proper validation to prevent negative stock values and improved the feedback shown when an invalid adjustment is attempted.
 
-## Fixed sidebar and sticky header prompt
+**3. Order Cancellation Logic**
 
-AI assistance was used to fix the dashboard layout scrolling behavior with CSS only. The desktop sidebar is now fixed to the left at full viewport height with its own overflow handling, the main shell is offset to prevent content overlap, and the header remains sticky at the top. Mobile off-canvas sidebar and header behavior were preserved.
+I found that allowing users to select "Cancelled" directly from the general order status dropdown could bypass the stock restoration process.
 
-Static verification covered desktop/tablet/mobile media-query overrides, sidebar positioning, main-shell offset, header stacking order, and the absence of JavaScript or LocalStorage changes. Browser scrolling and responsive interaction testing were not available in this environment and are not claimed as completed.
+I changed the workflow so cancellation goes through a dedicated action. This ensures that stock is restored correctly and prevents the same order from restoring stock more than once.
 
-## Sidebar and header alignment correction
+**4. Order Data Consistency**
 
-AI assistance was used to remove the desktop sidebar/header gap by introducing `--sidebar-width: 196px` and applying the same variable to the fixed sidebar width, main-shell margin, and available main-shell width. Existing content padding, sticky header behavior, and mobile drawer dimensions were preserved.
+I improved order handling so that product information and prices are preserved in order snapshots. This helps maintain historical order details even if product information changes later.
 
-Static verification confirmed the shared width variable, matching desktop sidebar/main-shell offsets, sticky header rules, and mobile drawer overrides. Browser visual testing was not available in this environment and is not claimed as completed.
+**5. CSV Export**
 
-## Global width utilization improvement
+The initial CSV download implementation did not work reliably in the browser. I updated the download handling and improved CSV formatting, including escaping special characters and protecting against spreadsheet formula injection.
 
-AI assistance was used to audit the shared layout and remove the effective `max-width: 1500px` constraint from `.content`, which caused excessive right-side whitespace on large screens. The main content now expands to the available width after the fixed sidebar, while existing horizontal padding remains. Shared dashboard rules keep summary cards balanced and make the low-stock panel full-width; tablet and mobile grid behavior were preserved with responsive overrides.
+## 6. How I Tested AI Generated Code
 
-Static verification covered the shared content width, sidebar offset compatibility, dashboard grid behavior, responsive breakpoints, and horizontal overflow protection. Browser visual testing at the requested viewport widths was not available in this environment and is not claimed as completed.
+I tested the application through practical browser interactions and checked whether the implemented features behaved as expected.
 
-## Global search and filter UX prompt
+Some of the tests I performed include:
 
-AI assistance was used to move existing listing search/filter controls beside page headings through a shared `search-filter.js` module. The implementation preserves existing input/select event handlers and pagination resets while adding expandable search, filter popovers, active indicators, Clear filters, Escape handling, outside-click closing, accessible labels, and responsive wrapping.
+  Adding, editing, deleting, searching, and filtering products.
+  Checking duplicate SKU validation.
+  Refreshing the browser to verify LocalStorage persistence.
+  Increasing and decreasing stock.
+  Checking low stock and out of stock conditions.
+  Attempting stock adjustments that could result in negative stock.
+  Creating orders with available products.
+  Attempting to create orders with insufficient stock.
+  Cancelling orders and checking whether stock was restored.
+  Verifying that repeated cancellation does not restore stock twice.
+  Checking dashboard statistics against application data.
+  Reviewing activity log entries after different actions.
+  Importing products from a CSV file, including a category containing a comma.
+  Exporting CSV reports and checking the downloaded file.
 
-Static verification covered all five listing pages, existing selector preservation, script order, filter/search control relocation, and responsive styling. Browser interaction testing was not available in this environment and is not claimed as completed.
+I also used AI assisted code reviews and static checks to identify potential issues. I treated those checks separately from actual browser testing.
 
-## Search/filter/action ordering correction
+## 7. One Incorrect AI Suggestion and How I Handled It
 
-AI assistance was used to correct the shared heading insertion point so the final order is Search icon, Filter icon, then existing primary action buttons. The listing tools now use `margin-left: auto`, while the action group remains at the far right. Mobile wrapping behavior and existing search/filter handlers were preserved.
+During order management development, AI initially suggested including "Cancelled" as a normal option in the order status dropdown.
 
-Static verification covered the shared insertion order, action alignment rule, responsive overrides, and preservation of existing controls. Browser visual testing was not available in this environment and is not claimed as completed.
+At first, this looked like a reasonable implementation. However, after reviewing the business logic, I realized that changing the status directly would skip the cancellation function responsible for restoring product stock.
 
-## Expanded search icon correction
+That could lead to incorrect inventory data.
 
-AI assistance was used to hide only the duplicated leading search icon inside the expanded search input via the shared `.inline-search .product-search > span` CSS rule. The collapsed Search button, input behavior, clear control, Escape handling, filters, pagination, business logic, and LocalStorage were unchanged.
+I removed "Cancelled" from the general status dropdown and implemented a separate cancellation action. I then tested the cancellation workflow to verify that stock was restored correctly and duplicate cancellation did not cause additional stock restoration.
 
-Static verification confirmed the scoped CSS correction applies to all shared listing search components. Browser visual testing was not available in this environment and is not claimed as completed.
+This was an important reminder that AI generated code needs to be reviewed against the actual business requirements, not just accepted because it appears to work.
 
-## Phase 06 prompt
+## 8. My Approach to Using AI
 
-AI assistance was used to replace dashboard placeholders with `assets/js/dashboard.js`, including dynamic summary calculations, recent orders, top-selling completed-order snapshots, low-stock details, safe rendering, and a public refresh API. Product, inventory, order, and navigation modules received only the refresh calls needed to keep dashboard data current.
+I see AI as a development assistant, not a replacement for understanding the problem or making technical decisions.
 
-Static source checks were performed for calculation rules, completed-order revenue filtering, snapshot-based top-selling aggregation, low-stock exclusion of zero stock, refresh integration, and navigation preservation. Browser interaction testing was not available in this environment and is not claimed as completed.
+Throughout this project, I tried to keep the implementation aligned with the given requirements, understand the important business logic, and verify the results before considering a feature complete.
+
+My main focus was to use AI to work more efficiently while maintaining control over the code, functionality, and overall quality of the application.

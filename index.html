@@ -22,7 +22,7 @@
       </div>
 
       <nav class="sidebar-nav">
-        <p class="nav-label">Workspace</p>
+   
         <a class="nav-item active" href="#dashboard" data-page="dashboard">
           <span class="nav-icon" aria-hidden="true">▦</span><span>Dashboard</span>
         </a>
@@ -40,10 +40,7 @@
         </a>
       </nav>
 
-      <div class="sidebar-footer">
-        <div class="status-dot"></div>
-        <div><strong>System status</strong><span>All systems operational</span></div>
-      </div>
+
     </aside>
 
     <div class="main-shell">
@@ -51,7 +48,7 @@
         <div class="topbar-left">
           <button class="icon-button menu-toggle" type="button" data-sidebar-toggle aria-label="Open navigation">☰</button>
           <div>
-            <p class="eyebrow">Workspace</p>
+           
             <h1 data-page-title>Dashboard</h1>
           </div>
         </div>
@@ -62,13 +59,13 @@
             <kbd>⌘ K</kbd>
           </label>
           <button class="icon-button notification-button" type="button" aria-label="Notifications"><span aria-hidden="true">♧</span><i></i></button>
-          <div class="profile"><span class="avatar">AD</span><span class="profile-copy"><strong>Alex Davis</strong><small>Administrator</small></span><span class="profile-chevron">⌄</span></div>
+          <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">☾</button><div class="profile"><span class="avatar">AD</span><span class="profile-copy"><strong>Alex Davis</strong><small>Administrator</small></span><span class="profile-chevron">⌄</span></div>
         </div>
       </header>
 
       <main class="content">
         <section class="page-section active" id="dashboard" data-section="dashboard">
-          <div class="page-heading"><div><p class="eyebrow">Overview</p><h2>Good morning, Alex <span aria-hidden="true">✦</span></h2><p class="muted">Here’s what’s happening with your inventory today.</p></div><button class="button button-secondary" type="button">↗ Export report</button></div>
+          <div class="page-heading"><div><p class="eyebrow">Overview</p><h2>Good morning, Alex <span aria-hidden="true">✦</span></h2><p class="muted">Here’s what’s happening with your inventory today.</p></div><div class="report-menu"><button class="button button-secondary" type="button" data-report-toggle aria-expanded="false">↓ Export Reports</button><div class="report-dropdown" data-report-dropdown><button type="button" data-report="sales">Sales Report</button><button type="button" data-report="inventory">Inventory Report</button><button type="button" data-report="orders">Orders Report</button><button type="button" data-report="movements">Stock Movement Report</button><button type="button" data-report="activity">Activity Report</button></div></div></div>
           <div class="stats-grid"><article class="stat-card"><div class="stat-icon blue">▦</div><p>Total Products</p><strong data-dashboard-products>0</strong><small>In catalog</small></article><article class="stat-card"><div class="stat-icon purple">≡</div><p>Total Orders</p><strong data-dashboard-orders>0</strong><small>All statuses</small></article><article class="stat-card"><div class="stat-icon green">৳</div><p>Total Revenue</p><strong data-dashboard-revenue>৳0</strong><small>From completed orders</small></article><article class="stat-card"><div class="stat-icon orange">!</div><p>Low Stock Products</p><strong data-dashboard-low-stock>0</strong><small>Excludes out of stock</small></article></div>
           <div class="dashboard-grid"><article class="panel"><div class="panel-heading"><div><h3>Recent Orders</h3><p class="muted">Your latest order activity</p></div><a href="#orders" data-page="orders">View all <span aria-hidden="true">→</span></a></div><div data-dashboard-recent></div></article><article class="panel"><div class="panel-heading"><div><h3>Top Selling Products</h3><p class="muted">Completed order quantities</p></div><a href="#products" data-page="products">View all <span aria-hidden="true">→</span></a></div><div data-dashboard-top></div></article><article class="panel"><div class="panel-heading"><div><h3>Low-stock Products</h3><p class="muted">Products needing attention</p></div><a href="#inventory" data-page="inventory">View inventory <span aria-hidden="true">→</span></a></div><div data-dashboard-low-stock-list></div></article></div>
         </section>
@@ -105,6 +102,10 @@
   <script src="assets/js/dashboard.js"></script>
   <script src="assets/js/activity.js"></script>
   <script src="assets/js/search-filter.js"></script>
+  <script src="assets/js/csv-export.js"></script>
+  <script src="assets/js/csv-import.js"></script>
+  <script src="assets/js/alerts.js"></script>
+  <script src="assets/js/theme.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>
