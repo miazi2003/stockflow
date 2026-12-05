@@ -27,3 +27,15 @@ AI assistance was used to fix live uppercase SKU conversion with cursor preserva
 Code changes: normalized SKU values on input and before persistence, kept duplicate comparison case-insensitive while allowing the current product's own SKU during edits, and added field-level validation clearing when corrected.
 
 Testing performed: static source inspection verified the normalization, cursor-preserving input handler, case-insensitive duplicate check, exact validation messages, zero acceptance, and existing storage/navigation hooks. Browser interaction tests were not available in this environment and are not claimed as completed.
+
+## Phase 05 prompt
+
+AI assistance was used to implement `assets/js/orders.js`, replacing the Orders placeholder with order creation, product snapshot lines, atomic stock deduction, order details, status rules, cancellation/restoration, order activities, search/filtering, and module refresh integration. Product deletion received the smallest required safety check for active orders. CSS and documentation were updated for the new UI.
+
+Static source checks were performed for script order, order data fields, status/activity types, stock movement integration, cancellation guards, and active-order deletion protection. Browser interaction testing was not available in this environment and is not claimed as completed.
+
+## Phase 05 bug-fix prompt
+
+AI assistance was used to separate saved order item details into product name, SKU, quantity/unit price, and line total, while continuing to read only historical item snapshots. Order creation now reloads the latest saved products when opened and re-reads them before submission. If a selected product price changed while the modal was open, the form refreshes its displayed totals and requires review before submission.
+
+Static verification covered the snapshot-only details rendering, latest-data reload on modal open, pre-submit price revalidation, total recalculation, and preservation of existing stock validation/deduction paths. Browser interaction testing was not available in this environment and is not claimed as completed.

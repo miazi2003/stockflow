@@ -140,8 +140,11 @@
   }
 
   function deleteProduct(productId) {
+    data = window.StockFlowStorage.loadData();
     const product = data.products.find((item) => item.id === productId);
     if (!product || !window.confirm(`Delete ${product.name}? This action cannot be undone.`)) return;
+    const activeOrder = data.orders.find((order) => ['pending', 'processing'].includes(order.status) && order.items.some((item) => item.productId === productId));
+    if (activeOrder) { showFeedback(`Cannot delete this product while order ${activeOrder.orderNumber} is active.`, 'error'); return; }
     const timestamp = new Date().toISOString();
     const nextData = { ...data, products: data.products.filter((item) => item.id !== productId), activities: [...data.activities, addActivity('product_deleted', product, timestamp)] };
     if (!window.StockFlowStorage.saveData(nextData)) { showFeedback('Product could not be deleted.', 'error'); return; }

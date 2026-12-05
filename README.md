@@ -39,3 +39,7 @@ The Products page supports searching by name or SKU, category filtering, price/s
 ## Inventory Management
 
 The Inventory page calculates total, in-stock, low-stock, and out-of-stock counts from the saved products. It supports searching and status filtering, manual stock increases/decreases, threshold updates, and a newest-first stock movement history. Successful adjustments update the product, movement history, and activity log together through the existing `stockflow_db` object. Manual movements use `increase` or `decrease` types and default to `Manual stock adjustment` when no reason is supplied.
+
+## Order Management
+
+The Orders page supports creating orders from current products, customer validation, multiple product lines, duplicate-line consolidation, stock validation, automatic stock deduction, order search/filtering, detail snapshots, status updates, cancellation with stock restoration, movement history, and order activity records. Product snapshots in saved orders remain independent of later product edits. Products referenced by pending or processing orders cannot be deleted.
