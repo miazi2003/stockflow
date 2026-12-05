@@ -1,6 +1,32 @@
 # StockFlow
 
-StockFlow is a plain HTML, CSS, and vanilla JavaScript foundation for a smart inventory and order management system.
+StockFlow is a plain HTML, CSS, and vanilla JavaScript smart inventory and order management system.
+
+## Features
+
+- Dynamic dashboard analytics and completed-order revenue
+- Product CRUD with search, filtering, sorting, and SKU validation
+- Inventory adjustments, thresholds, stock movements, and status tracking
+- Order creation, snapshots, status updates, cancellation, and stock restoration
+- LocalStorage persistence with activity records
+
+## Technology stack
+
+HTML5, CSS3, vanilla JavaScript (ES6+), and browser LocalStorage. No framework, backend, external database, or build dependency is used.
+
+## Structure
+
+```text
+index.html
+assets/css/styles.css
+assets/js/storage.js
+assets/js/app.js
+assets/js/products.js
+assets/js/inventory.js
+assets/js/orders.js
+assets/js/dashboard.js
+assets/images/
+```
 
 ## Run locally
 
@@ -14,7 +40,7 @@ Then visit `http://localhost:8000`.
 
 ## Phase 01 scope
 
-Phase 01 includes the responsive admin shell, five navigable placeholder sections, dashboard placeholder cards, and mobile sidebar behavior. Dashboard business statistics and management workflows remain intentionally unimplemented.
+The project includes a responsive admin shell, five navigable sections, dynamic dashboard analytics, product management, inventory management, and order management.
 
 ## LocalStorage architecture
 

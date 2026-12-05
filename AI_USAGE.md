@@ -40,6 +40,18 @@ AI assistance was used to separate saved order item details into product name, S
 
 Static verification covered the snapshot-only details rendering, latest-data reload on modal open, pre-submit price revalidation, total recalculation, and preservation of existing stock validation/deduction paths. Browser interaction testing was not available in this environment and is not claimed as completed.
 
+## Order cancellation bug fix prompt
+
+The actual cancellation bug was caused by the generic status dropdown including `cancelled`. Selecting it called `updateStatus()` and changed only the order status, bypassing `cancelOrder()`, so no stock restoration movement or restoration activity was created. The dropdown now excludes `cancelled`, and `updateStatus()` rejects that value defensively. Valid cancellation uses the dedicated flow, reloads the latest saved data, permits pending, processing, and completed orders, validates every item before mutation, adds quantities to current product stock, and saves products, order status, restoration movements, and the cancellation activity together.
+
+Duplicate restoration is prevented by checking the current order status and existing `order_restoration` movements for the order ID. Static checks verified the completed-order path, current-stock restoration, quantity validation, missing-product atomic rejection, duplicate protection, and refresh integration. Browser interaction testing was not available in this environment and is not claimed as completed.
+
+## Phase 07 audit prompt
+
+AI assistance was used to inspect the complete Phase 01–06 application, verify module dependency order, review product/inventory/order/dashboard data rules, inspect LocalStorage safety, and identify only genuine quality issues. Documentation was corrected to reflect the implemented dashboard and completed modules; no speculative business-rule changes were made.
+
+Static checks performed: project structure inspection, script-order verification, public API/reference inspection, calculation-rule checks, safe-rendering checks, activity/movement integration checks, and Git working-tree inspection. Node.js/browser interaction testing was unavailable in this environment and is not claimed as completed.
+
 ## Phase 06 prompt
 
 AI assistance was used to replace dashboard placeholders with `assets/js/dashboard.js`, including dynamic summary calculations, recent orders, top-selling completed-order snapshots, low-stock details, safe rendering, and a public refresh API. Product, inventory, order, and navigation modules received only the refresh calls needed to keep dashboard data current.
