@@ -35,3 +35,7 @@ On the first application load, six demo products are added: categories, prices, 
 ## Product Management
 
 The Products page supports searching by name or SKU, category filtering, price/stock sorting, responsive table viewing, and product count updates. Products can be added, edited, or deleted through the modal form. Validation prevents empty fields, invalid numeric values, and duplicate SKUs. Product creation, update, and deletion append records to the existing `activities` array. Changes are saved through `window.StockFlowStorage` in the same `stockflow_db` object.
+
+## Inventory Management
+
+The Inventory page calculates total, in-stock, low-stock, and out-of-stock counts from the saved products. It supports searching and status filtering, manual stock increases/decreases, threshold updates, and a newest-first stock movement history. Successful adjustments update the product, movement history, and activity log together through the existing `stockflow_db` object. Manual movements use `increase` or `decrease` types and default to `Manual stock adjustment` when no reason is supplied.

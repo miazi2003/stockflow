@@ -164,5 +164,6 @@
   document.querySelector('[data-modal-close]').addEventListener('click', closeForm); document.querySelector('[data-modal-cancel]').addEventListener('click', closeForm);
   elements.modal.addEventListener('click', (event) => { if (event.target === elements.modal) closeForm(); });
   elements.list.addEventListener('click', (event) => { const editId = event.target.dataset.editProduct; const deleteId = event.target.dataset.deleteProduct; if (editId) openForm(data.products.find((product) => product.id === editId)); if (deleteId) deleteProduct(deleteId); });
+  window.StockFlowProducts = { refresh: () => { data = window.StockFlowStorage.loadData(); renderCategories(); renderProducts(); } };
   renderCategories(); renderProducts();
 }());
