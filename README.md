@@ -172,27 +172,6 @@ Data remains available after refreshing the browser in the same browser profile 
 
 **Note:** This project uses client-side storage and is intended as a demonstration application. It does not use a backend server or shared database.
 
-## Screenshots
-
-Add screenshots of the application here.
-
-### Dashboard
-![StockFlow Dashboard](https://drive.google.com/file/d/1bo_j6SSJdkIwAlr3SFkOcs4PpzAJukX0/view?usp=drive_link)
-
-### Product Management
-![Product Management](screenshots/products.png)
-
-### Inventory Management
-![Inventory Management](screenshots/inventory.png)
-
-### Order Management
-![Order Management](screenshots/orders.png)
-
-### Activity Log
-![Activity Log](screenshots/activity-log.png)
-
-### Responsive Interface
-![StockFlow Mobile View](screenshots/mobile-view.png)
 
 ## AI Usage
 
