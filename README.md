@@ -31,3 +31,7 @@ Phase 02 adds a browser-only storage layer in `assets/js/storage.js`. Data is st
 ```
 
 On the first application load, six demo products are added: categories, prices, stock quantities, and thresholds are numeric/structured data rather than formatted display strings. Orders, stock movements, and activities start empty. Later loads return the saved data without recreating or overwriting products. Invalid JSON or missing required arrays are reported in the console and the existing LocalStorage value is left unchanged.
+
+## Product Management
+
+The Products page supports searching by name or SKU, category filtering, price/stock sorting, responsive table viewing, and product count updates. Products can be added, edited, or deleted through the modal form. Validation prevents empty fields, invalid numeric values, and duplicate SKUs. Product creation, update, and deletion append records to the existing `activities` array. Changes are saved through `window.StockFlowStorage` in the same `stockflow_db` object.
